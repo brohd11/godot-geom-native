@@ -3,3 +3,4 @@ native/.sconsign.dblite
 native/src/*.os
 native/thirdparty/meshoptimizer/*.os
 native/thirdparty/xatlas/*.os
+bin/
