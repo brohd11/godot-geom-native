@@ -19,6 +19,7 @@ void GeomNative::_bind_methods() {
 	ClassDB::bind_static_method("GeomNative", D_METHOD("version"), &GeomNative::version);
 	ClassDB::bind_static_method("GeomNative", D_METHOD("collect_triangles", "parts"), &GeomNative::collect_triangles);
 	ClassDB::bind_static_method("GeomNative", D_METHOD("voxelize_parts", "parts", "size", "pad", "close"), &GeomNative::voxelize_parts);
+	ClassDB::bind_static_method("GeomNative", D_METHOD("occlusion_field", "parts", "origin", "size", "dims", "dirs", "extinction"), &GeomNative::occlusion_field);
 	ClassDB::bind_static_method("GeomNative", D_METHOD("surface_nets", "grid", "dims", "origin", "size", "smooth_passes"), &GeomNative::surface_nets);
 	ClassDB::bind_static_method("GeomNative", D_METHOD("remesh_parts", "parts", "resolution", "options"), &GeomNative::remesh_parts);
 	ClassDB::bind_static_method("GeomNative", D_METHOD("simplify", "verts", "indices", "target_index_count", "target_error", "options"), &GeomNative::simplify);

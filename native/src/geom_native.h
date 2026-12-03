@@ -32,6 +32,12 @@ public:
 	static Dictionary voxelize_parts(const Array &parts, float size, int pad, int close);
 	static Dictionary surface_nets(const PackedByteArray &grid, const Vector3i &dims, const Vector3 &origin, float size, int smooth_passes);
 
+	// Porous-volume occlusion for impostors: triangle area is splatted into a dims grid (origin,
+	// voxel size) as optical depth (0.5 * area / size^2 * extinction: randomly oriented two-sided
+	// leaves), then each voxel's openness = mean transmittance over `dirs` (unit vectors) out to the
+	// grid edge. Returns PackedFloat32Array, x fastest.
+	static PackedFloat32Array occlusion_field(const Array &parts, const Vector3 &origin, float size, const Vector3i &dims, const PackedVector3Array &dirs, float extinction);
+
 	// meshoptimizer voxel remesher (experimental in meshopt v1.3), welded output.
 	static Dictionary remesh_parts(const Array &parts, int resolution, int options);
 
