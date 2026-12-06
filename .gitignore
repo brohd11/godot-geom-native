@@ -1,6 +1,22 @@
-native/thirdparty/godot-cpp/
-native/.sconsign.dblite
-native/src/*.os
-native/thirdparty/meshoptimizer/*.os
-native/thirdparty/xatlas/*.os
+# Compiled output
 bin/
+*.os
+
+# Packaging output
+build/
+dist/
+
+# SCons cache
+.sconsign.dblite
+
+# Python
+*.pyc
+__pycache__/
+
+# Godot-generated project state
+.godot/
+/android/
+/addons/_lib/brohd/
+
+# macOS
+.DS_Store

@@ -1,0 +1,16 @@
+[configuration]
+
+entry_symbol = "geom_native_init"
+compatibility_minimum = "4.5"
+reloadable = true
+
+[libraries]
+
+; Editor-only: bake tooling, never needed in exported games. The `editor` feature
+; tag maps to the template_debug builds; CI also builds template_release (shared
+; workflow), which ships in the zip but is never loaded.
+macos.editor = "res://addons/_lib/geom_native/bin/libgeom_native.macos.template_debug.universal.dylib"
+
+linux.editor.x86_64 = "res://addons/_lib/geom_native/bin/libgeom_native.linux.template_debug.x86_64.so"
+
+windows.editor.x86_64 = "res://addons/_lib/geom_native/bin/libgeom_native.windows.template_debug.x86_64.dll"
